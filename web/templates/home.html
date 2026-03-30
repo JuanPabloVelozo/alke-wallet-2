@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h2 class="mb-4">Bienvenido, {{ user.username }}</h2>
+<p>Saldo actual: <strong>${{ user.perfil.saldo }}</strong></p>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mt-3">
+    <!-- Depósito / Retiro -->
+    <div class="col">
+        <a href="{% url 'saldo_operaciones' %}" class="text-decoration-none">
+            <div class="card h-100 text-center shadow-sm border-primary">
+                <div class="card-body">
+                    <i class="bi bi-wallet2 fs-1 text-primary mb-2"></i>
+                    <h5 class="card-title">Depósito / Retiro</h5>
+                    <p class="card-text">Agregar o retirar saldo de tu cuenta.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Transacciones -->
+    <div class="col">
+        <a href="{% url 'listar_transacciones' %}" class="text-decoration-none">
+            <div class="card h-100 text-center shadow-sm border-success">
+                <div class="card-body">
+                    <i class="bi bi-clipboard-data fs-1 text-success mb-2"></i>
+                    <h5 class="card-title">Transacciones</h5>
+                    <p class="card-text">Consulta el historial de movimientos.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Contactos -->
+    <div class="col">
+        <a href="{% url 'listar_contactos' %}" class="text-decoration-none">
+            <div class="card h-100 text-center shadow-sm border-warning">
+                <div class="card-body">
+                    <i class="bi bi-people fs-1 text-warning mb-2"></i>
+                    <h5 class="card-title">Contactos</h5>
+                    <p class="card-text">Gestiona tus contactos para transferencias.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Transferencia a terceros -->
+    <div class="col">
+        <a href="{% url 'crear_transferencia' %}" class="text-decoration-none">
+            <div class="card h-100 text-center shadow-sm border-info">
+                <div class="card-body">
+                    <i class="bi bi-currency-dollar fs-1 text-info mb-2"></i>
+                    <h5 class="card-title">Transferencia a terceros</h5>
+                    <p class="card-text">Envía dinero de manera rápida y segura.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+{% endblock %}

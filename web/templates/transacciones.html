@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Transacciones{% endblock %}
+{% block content %}
+<h2>Historial de transacciones</h2>
+
+<form method="get" class="mb-3">
+    <label for="tipo" class="form-label">Filtrar por tipo:</label>
+    <select name="tipo" id="tipo" class="form-select" onchange="this.form.submit()">
+        <option value="" {% if not tipo_seleccionado %}selected{% endif %}>Todas</option>
+        <option value="deposito" {% if tipo_seleccionado == 'deposito' %}selected{% endif %}>Depósito</option>
+        <option value="retiro" {% if tipo_seleccionado == 'retiro' %}selected{% endif %}>Retiro</option>
+        <option value="transferencia" {% if tipo_seleccionado == 'transferencia' %}selected{% endif %}>Transferencia</option>
+    </select>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tipo</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+            <th>Descripción</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in transacciones %}
+        <tr>
+            <td>{{ t.tipo|title }}</td>
+            <td>${{ t.monto }}</td>
+            <td>{{ t.fecha }}</td>
+            <td>{{ t.descripcion }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No hay transacciones</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

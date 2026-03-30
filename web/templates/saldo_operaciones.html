@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Depósito / Retiro{% endblock %}
+{% block content %}
+<h2>Depósito / Retiro</h2>
+<p>Saldo actual: <strong>${{ perfil.saldo }}</strong></p>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label>Monto</label>
+                <input type="number" name="monto" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <select name="accion" class="form-select" required>
+                    <option value="">--Selecciona--</option>
+                    <option value="deposito">Depósito</option>
+                    <option value="retiro">Retiro</option>
+                </select>
+            </div>
+            <button class="btn btn-primary w-100">Procesar</button>
+        </form>
+    </div>
+</div>
+
+<h3 class="mt-4">Historial</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tipo</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+            <th>Descripción</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in historial %}
+        <tr>
+            <td>{{ t.tipo|title }}</td>
+            <td>${{ t.monto }}</td>
+            <td>{{ t.fecha }}</td>
+            <td>{{ t.descripcion }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No hay transacciones</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
